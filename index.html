@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rana Elsayed - Product Manager, healthcare and digital health</title>
+<meta name="description" content="I connect clinical needs, operations and technology to build healthcare products people use.">
+</head>
+<body>
+<script>
+var MAP = {"KEKO1.jpg": "9-KEKO1.jpg", "KEKO2.jpg": "10-KEKO2.jpg", "KEKO3.jpg": "11-KEKO3.jpg", "SITES01.jpg": "13-SITES01.jpg", "KEKO4.jpg": "15-KEKO4.jpg", "BPKG43JS.png": "16-BPKG43JS.png", "GOVBIDS01.jpg": "19-GOVBIDS01.jpg", "NADARTY2.jpg": "22-NADARTY2.jpg", "NADARTY3.jpg": "23-NADARTY3.jpg", "ABC001.jpg": "24-ABC001.jpg", "AGENT01.jpg": "27-AGENT01.jpg", "ORDERS01.jpg": "29-ORDERS01.jpg", "WVBPTKBW.png": "30-WVBPTKBW.png", "ETTYKZB7.png": "34-ETTYKZB7.png"};
+fetch('3-index.html').then(function(r){ return r.text(); }).then(function(h){
+  Object.keys(MAP).forEach(function(k){
+    h = h.split('src="' + k + '"').join('src="' + MAP[k] + '"');
+  });
+  document.open(); document.write(h); document.close();
+});
+</script>
+</body>
+</html>
