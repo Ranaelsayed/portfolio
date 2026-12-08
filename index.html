@@ -8,11 +8,13 @@
 </head>
 <body>
 <script>
-var MAP = {"KEKO1.jpg": "9-KEKO1.jpg", "KEKO2.jpg": "10-KEKO2.jpg", "KEKO3.jpg": "11-KEKO3.jpg", "SITES01.jpg": "13-SITES01.jpg", "KEKO4.jpg": "15-KEKO4.jpg", "BPKG43JS.png": "16-BPKG43JS.png", "GOVBIDS01.jpg": "19-GOVBIDS01.jpg", "NADARTY2.jpg": "22-NADARTY2.jpg", "NADARTY3.jpg": "23-NADARTY3.jpg", "ABC001.jpg": "24-ABC001.jpg", "AGENT01.jpg": "27-AGENT01.jpg", "ORDERS01.jpg": "29-ORDERS01.jpg", "WVBPTKBW.png": "30-WVBPTKBW.png", "ETTYKZB7.png": "34-ETTYKZB7.png"};
+var MAP = {"KEKO1.jpg": "9-KEKO1.jpg", "KEKO2.jpg": "10-KEKO2.jpg", "KEKO3.jpg": "11-KEKO3.jpg", "SITES01.jpg": "13-SITES01.jpg", "KEKO4.jpg": "15-KEKO4.jpg", "BPKG43JS.png": "16-BPKG43JS.png", "GOVBIDS01.jpg": "19-GOVBIDS01.jpg", "NADARTY2.jpg": "22-NADARTY2.jpg", "NADARTY3.jpg": "23-NADARTY3.jpg", "ABC001.jpg": "7-ABC001.jpg", "AGENT01.jpg": "27-AGENT01.jpg", "ORDERS01.jpg": "4-ORDERS01.jpg", "WVBPTKBW.png": "30-WVBPTKBW.png", "ETTYKZB7.png": "34-ETTYKZB7.png"};
+var FIX = [["Customer names, order numbers and totals are covered.", "Customer names, order numbers, item counts and totals are covered."], ["Amounts are covered.", "Amounts and unit counts are covered."]];
 fetch('3-index.html').then(function(r){ return r.text(); }).then(function(h){
   Object.keys(MAP).forEach(function(k){
     h = h.split('src="' + k + '"').join('src="' + MAP[k] + '"');
   });
+  FIX.forEach(function(p){ h = h.split(p[0]).join(p[1]); });
   document.open(); document.write(h); document.close();
 });
 </script>
